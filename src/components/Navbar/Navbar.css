@@ -1,0 +1,146 @@
+.navbar {
+  width: 100%;
+  height: var(--navbar-height);
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+}
+
+.navbar-container {
+  width: 100%;
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+/* LOGO */
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--primary);
+}
+
+.navbar-logo span {
+  font-size: 27px;
+}
+
+.navbar-logo h2 {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+/* Navigation Links */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.nav-links a {
+  color: var(--text-secondary);
+  font-size: 15px;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: var(--primary);
+}
+
+/* Authentication Buttons */
+.navbar-auth {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.login-btn,
+.signup-btn {
+  padding: 9px 18px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.login-btn {
+  background: transparent;
+  color: var(--primary);
+  border: 1px solid var(--primary);
+}
+
+.login-btn:hover {
+  background: var(--primary-light);
+}
+
+.signup-btn {
+  background: var(--primary);
+  color: white;
+  border: 1px solid var(--primary);
+}
+
+.signup-btn:hover {
+  background: var(--primary-dark);
+}
+
+/* Mobile Menu Button */
+.menu-toggle {
+  display: none;
+  background: transparent;
+  border: none;
+  color: var(--primary);
+  font-size: 26px;
+}
+
+/* tablet and mobile design */
+@media (max-width: 768px) {
+  .navbar-container {
+    position: relative;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links,
+  .navbar-auth {
+    display: none;
+  }
+
+  .nav-links.active,
+  .navbar-auth.active {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    gap: 18px;
+  }
+
+  .nav-links.active {
+    position: absolute;
+    top: var(--navbar-height);
+    left: 0;
+    background: var(--bg-card);
+    padding: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .navbar-auth.active {
+    position: absolute;
+    top: calc(var(--navbar-height) + 145px);
+    left: 0;
+    background: var(--bg-card);
+    padding: 0 20px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-links.active button {
+    width: 100%;
+  }
+}

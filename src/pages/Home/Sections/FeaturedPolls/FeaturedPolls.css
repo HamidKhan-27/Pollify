@@ -1,0 +1,123 @@
+.featured-polls {
+  width: 100%;
+  padding: 80px 20px;
+  background: var(--bg-soft);
+}
+
+.featured-container {
+  max-width: var(--container-width);
+  margin: 0 auto;
+}
+
+/* section heading */
+.featured-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.featured-heading span {
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.featured-heading h2 {
+  font-size: 36px;
+  margin: 10px 0;
+}
+
+.featured-heading p {
+  color: var(--text-seconday);
+  font-size: 16px;
+}
+
+/* poll card grid */
+.polls-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+/* indivisual poll card */
+.poll-card {
+  padding: 25px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.poll-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+}
+
+.poll-category {
+  align-self: flex-start;
+  padding: 6px 12px;
+  background: var(--primary-light);
+  color: var(--primary);
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.poll-card h3 {
+  font-size: 19px;
+  line-height: 1.5;
+  margin: 20px 0;
+  min-height: 58px;
+}
+
+.poll-votes {
+  color: var(--text-seconday);
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+/* view poll buttons */
+.view-poll-btn {
+  width: 100%;
+  padding: 11px;
+  background: var(--primary);
+  color: white;
+  border: 1px solid var(--primary);
+  border-radius: var(--radius-sm);
+  stroke-width: 600;
+  transition: background 0.2s ease;
+  margin-top: auto;
+}
+
+.view-poll-btn:hover {
+  background: var(--primary-dark);
+}
+
+/* responsive design */
+@media (max-width: 900px) {
+  .polls-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .featured-polls {
+    padding: 55px 20px;
+  }
+
+  .featured-heading h2 {
+    font-size: 29px;
+  }
+
+  .polls-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .poll-card h3 {
+    min-height: auto;
+  }
+}
