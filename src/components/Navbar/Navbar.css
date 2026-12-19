@@ -6,6 +6,8 @@
   box-shadow: var(--shadow-sm);
   display: flex;
   align-items: center;
+  position: relative;
+  z-index: 100;
 }
 
 .navbar-container {
@@ -89,6 +91,85 @@
   background: var(--primary-dark);
 }
 
+/* Profile Icon */
+.profile-wrapper {
+  position: relative;
+}
+
+.profile-btn {
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 50%;
+  background: var(--primary);
+  color: white;
+  font-size: 19px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    background 0.3s ease,
+    transform 0.2s ease;
+}
+
+.profile-btn:hover {
+  background: var(--primary-dark);
+  transform: scale(1.05);
+}
+
+/* Profile Dropdown */
+.profile-dropdown {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  width: 260px;
+  padding: 18px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  z-index: 200;
+}
+
+.profile-info h4 {
+  font-size: 16px;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+  overflow-wrap: anywhere;
+}
+
+.profile-info p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.profile-dropdown hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 14px 0;
+}
+
+/* Logout Button */
+.logout-btn {
+  width: 100%;
+  padding: 9px 12px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--bg-soft);
+  color: var(--danger);
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.logout-btn:hover {
+  background: var(--primary-light);
+}
+
 /* Mobile Menu Button */
 .menu-toggle {
   display: none;
@@ -96,9 +177,10 @@
   border: none;
   color: var(--primary);
   font-size: 26px;
+  cursor: pointer;
 }
 
-/* tablet and mobile design */
+/* Tablet and Mobile Design */
 @media (max-width: 768px) {
   .navbar-container {
     position: relative;
@@ -142,5 +224,10 @@
 
   .nav-links.active button {
     width: 100%;
+  }
+
+  .profile-dropdown {
+    right: 50%;
+    transform: translateX(50%);
   }
 }

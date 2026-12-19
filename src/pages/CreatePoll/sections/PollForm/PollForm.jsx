@@ -61,7 +61,7 @@ function PollForm({
         </div>
 
         <div className="form-group">
-          <labe>Poll Options</labe>
+          <label>Poll Options</label>
 
           {options.map((option, index) => (
             <div className="option-input-group" key={index}>

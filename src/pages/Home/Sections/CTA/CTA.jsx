@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import "./CTA.css";
 function CTA() {
   return (
@@ -12,8 +13,13 @@ function CTA() {
         </p>
 
         <div className="cta-buttons">
-          <button className="cta-explore-btn">Explore Polls</button>
-          <button className="cta-create-btn">Create Your Poll</button>
+          <Link to="/explore" className="cta-explore-btn">
+            Explore Polls
+          </Link>
+
+          <Link to="/create-poll" className="cta-create-btn">
+            Create Your Poll
+          </Link>
         </div>
       </div>
     </section>

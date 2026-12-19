@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import "./Footer.css";
 function Footer() {
   return (
@@ -23,7 +24,7 @@ function Footer() {
               <a href="/explore">Explore Polls</a>
             </li>
             <li>
-              <a href="/create">Create Poll</a>
+              <Link to="/create-poll">Create Poll</Link>{" "}
             </li>
           </ul>
         </div>
