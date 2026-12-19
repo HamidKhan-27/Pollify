@@ -1,0 +1,118 @@
+.poll-form-section {
+  padding: 20px 20px 50px;
+}
+
+.poll-form-container {
+  max-width: 750px;
+  margin: 0 auto;
+  padding: 35px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.poll-form-container h2 {
+  font-size: 24px;
+  margin-bottom: 6px;
+}
+
+.poll-form-container > p {
+  color: var(--text-secondary);
+  margin-bottom: 30px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.form-group label {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: var(--primary);
+}
+
+.form-group input::placeholder {
+  color: var(--text-muted);
+}
+
+.option-input-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.option-input-group input {
+  flex: 1;
+  min-width: 0;
+}
+
+.add-option-btn {
+  align-self: flex-start;
+  padding: 10px 16px;
+  border: 1px dashed var(--primary);
+  border-radius: var(--radius-md);
+  background: var(--primary-light);
+  color: var(--primary);
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.add-option-btn:hover {
+  background: var(--primary);
+  color: white;
+}
+
+.remove-option-btn {
+  padding: 10px 16px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-soft);
+  color: var(--danger);
+  font-size: 13px;
+  transition: 0.3s ease;
+}
+
+.remove-option-btn:hover {
+  background: var(--danger);
+  color: white;
+}
+
+/* responsive */
+@media (max-width: 600px) {
+  .poll-form-section {
+    padding: 15px;
+  }
+
+  .poll-form-section {
+    padding: 22px 18px;
+  }
+
+  .poll-form-container h2 {
+    font-size: 21px;
+  }
+
+  .option-input-group {
+    flex-wrap: wrap;
+  }
+}

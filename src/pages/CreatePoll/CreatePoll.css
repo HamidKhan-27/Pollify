@@ -1,0 +1,36 @@
+.create-poll-page {
+  min-height: 100vh;
+  padding-bottom: 40px;
+  background: var(--bg-main);
+}
+
+.publish-poll-container {
+  max-width: 750px;
+  margin: 0 auto;
+  padding: 0 20px;
+  text-align: right;
+}
+
+.publish-poll-btn {
+  padding: 14px 30px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--primary);
+  color: white;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.publish-poll-btn:hover {
+  background: var(--primary-dark);
+}
+
+@media (max-width: 600px) {
+  .publish-poll-container {
+    padding: 0 15px;
+  }
+
+  .publish-poll-btn {
+    width: 100%;
+  }
+}
