@@ -1,16 +1,21 @@
 import { useState } from "react";
+import { addDoc, collection, serverTimestamp } from "firebase/firestore";
+import { db } from "../../firebase/firebase";
+import { useAuth } from "../../context/AuthContext";
 import CreatePollHeader from "./sections/CreatePollHeader/CreatePollHeader";
 import PollForm from "./sections/PollForm/PollForm";
 import PollSettings from "./sections/PollSettings/PollSettings";
 import "./CreatePoll.css";
 
 function CreatePoll() {
+  const { user } = useAuth();
+  const [saving, setSaving] = useState(false);
   const [question, setQuestion] = useState("");
   const [category, setCategory] = useState("");
   const [options, setOptions] = useState(["", ""]);
   const [expirationDate, setExpirationDate] = useState("");
 
-  function handlePublish() {
+  async function handlePublish() {
     if (!question.trim()) {
       alert("Please enter your poll question.");
       return;
@@ -18,11 +23,6 @@ function CreatePoll() {
 
     if (!category) {
       alert("Please select a poll category.");
-      return;
-    }
-
-    if (options.length < 2) {
-      alert("Please add at least 2 options.");
       return;
     }
 
@@ -41,7 +41,40 @@ function CreatePoll() {
         return;
       }
     }
-    alert("Poll validation successful!");
+
+    if (!user || user.isAnonymous) {
+      alert("Please Login with a registered account.");
+      return;
+    }
+
+    try {
+      setSaving(true);
+
+      const pollData = {
+        question: question.trim(),
+        category,
+        options: options.map((option) => option.trim()),
+        createdBy: user.uid,
+        createdAt: serverTimestamp(),
+        expiresAt: expirationDate
+          ? new Date(`${expirationDate}T23:59:59`)
+          : null,
+        totalVotes: 0,
+      };
+      await addDoc(collection(db, "polls"), pollData);
+
+      alert("Poll published successfully!");
+
+      setQuestion("");
+      setCategory("");
+      setOptions(["", ""]);
+      setExpirationDate("");
+    } catch (error) {
+      console.error("Poll creation error :", error);
+      alert("Unable to publish poll. Please try again.");
+    } finally {
+      setSaving(false);
+    }
   }
 
   return (
@@ -65,8 +98,9 @@ function CreatePoll() {
           type="button"
           className="publish-poll-btn"
           onClick={handlePublish}
+          disabled={saving}
         >
-          Publish Poll
+          {saving ? "Publishing..." : "Publish Poll"}
         </button>
       </div>
     </main>
