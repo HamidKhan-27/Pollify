@@ -143,6 +143,30 @@ input[type="password"]::-ms-clear {
   display: none;
 }
 
+.guest-login {
+  margin-top: 15px;
+}
+
+.guest-login button {
+  width: 100%;
+  padding: 10px;
+  background: var(--bg-card);
+  color: var(--primary);
+  border: 1px solid var(--primary);
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.guest-login button:hover {
+  background: var(--primary-light);
+}
+
+.guest-login button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 /* responsive */
 @media (max-width: 480px) {
   .login-form-section {

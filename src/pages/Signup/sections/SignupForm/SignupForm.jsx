@@ -226,7 +226,7 @@ function SignupForm() {
         </form>
 
         <p className="login-redirect">
-          Already have an account? <Link href="/login">Login</Link>
+          Already have an account? <Link to="/login">Login</Link>
         </p>
       </div>
     </section>

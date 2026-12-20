@@ -1,21 +1,16 @@
 import { Link } from "react-router-dom";
-import { useState, useEffect } from "react";
-import { onAuthStateChanged, signOut } from "firebase/auth";
+import { useState } from "react";
+import { useEffect } from "react";
+import { signOut } from "firebase/auth";
+import { useAuth } from "../../context/AuthContext";
 import { auth } from "../../firebase/firebase";
 import "./Navbar.css";
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [user, setUser] = useState(null);
   const [profileOpen, setProfileOpen] = useState(false);
 
-  useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
-      setUser(currentUser);
-    });
-
-    return () => unsubscribe();
-  }, []);
+  const { user, loading } = useAuth();
 
   useEffect(() => {
     function handleOutsideClick(event) {
@@ -69,7 +64,7 @@ function Navbar() {
 
         {/* Authentication Section */}
         <div className={`navbar-auth ${menuOpen ? "active" : ""}`}>
-          {!user ? (
+          {loading ? null : !user ? (
             <>
               <Link
                 to="/login"

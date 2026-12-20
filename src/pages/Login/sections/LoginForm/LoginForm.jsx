@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { signInWithEmailAndPassword } from "firebase/auth";
+import { Link, useNavigate, useLocation } from "react-router-dom";
+import { signInWithEmailAndPassword, signInAnonymously } from "firebase/auth";
 import { auth } from "../../../../firebase/firebase";
 import "./LoginForm.css";
 function LoginForm() {
@@ -11,6 +11,9 @@ function LoginForm() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
+  const location = useLocation();
+  const from = location.state?.from?.pathname || "/";
+
   async function handleLogin(e) {
     e.preventDefault();
 
@@ -19,7 +22,7 @@ function LoginForm() {
     try {
       setLoading(true);
       await signInWithEmailAndPassword(auth, email.trim(), password);
-      navigate("/");
+      navigate(from, { replace: true });
     } catch (error) {
       if (
         error.code === "auth/invalid-credential" ||
@@ -34,6 +37,20 @@ function LoginForm() {
       } else {
         setError("Something went wrong. Please try again.");
       }
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function handleGuestLogin() {
+    setError("");
+
+    try {
+      await signInAnonymously(auth);
+      navigate("/");
+    } catch (error) {
+      console.error("Quest Login Error :", error);
+      setError("Unable to continue as guest. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -115,16 +132,22 @@ function LoginForm() {
           </div>
 
           <div className="forgot-password">
-            <Link href="/forgot-password">Forgot Password?</Link>
+            <Link to="/forgot-password">Forgot Password?</Link>
           </div>
           {error && <p className="login-error">{error}</p>}
           <button type="submit" className="login-submit-btn" disabled={loading}>
             {loading ? "Logging in..." : "Login"}
           </button>
+
+          <div className="guest-login">
+            <button type="button" onClick={handleGuestLogin} disabled={loading}>
+              {loading ? "Please wait..." : "Continue as Guest"}
+            </button>
+          </div>
         </form>
 
         <p className="signup-redirect">
-          Don't have an account? <a href="/signup">Sign Up</a>
+          Don't have an account? <Link to="/signup">Sign Up</Link>
         </p>
       </div>
     </section>

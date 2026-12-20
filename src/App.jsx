@@ -10,6 +10,8 @@ import CreatePoll from "./pages/CreatePoll/CreatePoll";
 import Login from "./pages/Login/Login";
 import Signup from "./pages/Signup/Signup";
 import NotFound from "./pages/NotFound/NotFound";
+import { AuthProvider } from "./context/AuthContext";
+import ProtectedRoute from "./components/ProtectedRoute/ProtextedRoute";
 
 function MainLayout({ children }) {
   return (
@@ -26,41 +28,45 @@ function App() {
   console.log("Firebase Firestore:", db);
 
   return (
-    <BrowserRouter>
-      <ScrollToTop />
-      <Routes>
-        <Route
-          path="/"
-          element={
-            <MainLayout>
-              <Home />
-            </MainLayout>
-          }
-        />
+    <AuthProvider>
+      <BrowserRouter>
+        <ScrollToTop />
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <MainLayout>
+                <Home />
+              </MainLayout>
+            }
+          />
 
-        <Route
-          path="/explore"
-          element={
-            <MainLayout>
-              <Explore />
-            </MainLayout>
-          }
-        />
+          <Route
+            path="/explore"
+            element={
+              <MainLayout>
+                <Explore />
+              </MainLayout>
+            }
+          />
 
-        <Route
-          path="/create-poll"
-          element={
-            <MainLayout>
-              <CreatePoll />
-            </MainLayout>
-          }
-        />
+          <Route
+            path="/create-poll"
+            element={
+              <ProtectedRoute>
+                <MainLayout>
+                  <CreatePoll />
+                </MainLayout>
+              </ProtectedRoute>
+            }
+          />
 
-        <Route path="/login" element={<Login />} />
-        <Route path="/signup" element={<Signup />} />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
-    </BrowserRouter>
+          <Route path="/login" element={<Login />} />
+          <Route path="/signup" element={<Signup />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </BrowserRouter>
+    </AuthProvider>
   );
 }
 
