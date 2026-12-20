@@ -12,14 +12,15 @@ import Signup from "./pages/Signup/Signup";
 import NotFound from "./pages/NotFound/NotFound";
 import { AuthProvider } from "./context/AuthContext";
 import ProtectedRoute from "./components/ProtectedRoute/ProtextedRoute";
+import PollDetails from "./pages/PollDetails/PollDetail";
 
 function MainLayout({ children }) {
   return (
-    <>
+    <div className="app-layout">
       <Navbar />
-      {children}
+      <div className="app-main">{children}</div>
       <Footer />
-    </>
+    </div>
   );
 }
 
@@ -46,6 +47,15 @@ function App() {
             element={
               <MainLayout>
                 <Explore />
+              </MainLayout>
+            }
+          />
+
+          <Route
+            path="/poll/:pollId"
+            element={
+              <MainLayout>
+                <PollDetails />
               </MainLayout>
             }
           />

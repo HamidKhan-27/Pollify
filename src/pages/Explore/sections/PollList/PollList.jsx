@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import "./PollList.css";
 
 function PollList({ polls = [] }) {
@@ -27,7 +28,9 @@ function PollList({ polls = [] }) {
 
               <div className="poll-card-footer">
                 <span>🗳️ {poll.totalVotes ?? 0} </span>
-                <button>View Poll</button>
+                <Link to={`/poll/${poll.id}`} className="view-poll-btn">
+                  View Poll
+                </Link>
               </div>
             </div>
           ))

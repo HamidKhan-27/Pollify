@@ -1,0 +1,76 @@
+.poll-skeleton-card {
+  padding: 24px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--bg-soft) 25%,
+    var(--border) 50%,
+    var(--bg-soft) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s infinite linear;
+  border-radius: var(--radius-md);
+}
+
+.skeleton-category {
+  width: 90px;
+  height: 25px;
+  margin-bottom: 22px;
+}
+
+.skeleton-question {
+  width: 100%;
+  height: 19px;
+  margin-bottom: 10px;
+}
+
+.skeleton-question.short {
+  width: 65%;
+  margin-bottom: 25px;
+}
+
+.skeleton-option {
+  width: 100%;
+  height: 43px;
+  margin-bottom: 12px;
+}
+
+.skeleton-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-top: 24px;
+}
+
+.skeleton-votes {
+  width: 90px;
+  height: 17px;
+}
+
+.skeleton-button {
+  width: 105px;
+  height: 38px;
+}
+
+@keyframes skeleton-loading {
+  from {
+    background-position: 200% 0;
+  }
+
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}

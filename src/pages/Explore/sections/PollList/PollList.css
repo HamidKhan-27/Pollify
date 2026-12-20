@@ -85,7 +85,9 @@
   font-size: 13px;
 }
 
-.poll-card-footer button {
+.view-poll-btn {
+  display: inline-block;
+  width: auto;
   background: var(--primary);
   color: white;
   border: none;
@@ -95,7 +97,7 @@
   transition: 0.3s ease;
 }
 
-.poll-card-footer button:hover {
+.view-poll-btn:hover {
   background: var(--primary-dark);
 }
 

@@ -5,6 +5,7 @@ import { db } from "../../firebase/firebase";
 import ExploreHeader from "./sections/ExploreHeader/ExploreHeader";
 import PollFilters from "./sections/PollFilteres/PollFilters";
 import PollList from "./sections/PollList/PollList";
+import PollSkeleton from "./sections/PollList/PollSkeleton";
 import "./Explore.css";
 
 function Explore() {
@@ -40,7 +41,7 @@ function Explore() {
     <main className="explore-page">
       <ExploreHeader />
       <PollFilters />
-      {loading && <p> Loading polls... </p>}
+      {loading && <PollSkeleton />}
       {error && <P>{Error}</P>}
       {!loading && !error && <PollList polls={polls} />}
     </main>
