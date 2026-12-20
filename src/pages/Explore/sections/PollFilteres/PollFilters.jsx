@@ -1,6 +1,6 @@
 import "./PollFilters.css";
 
-function PollFilters() {
+function PollFilters({ selectedCategory, onCategoryChange }) {
   const categories = [
     "All",
     "Technology",
@@ -21,7 +21,9 @@ function PollFilters() {
         {categories.map((category) => (
           <button
             key={category}
-            className={category === "All" ? "filter-active" : ""}
+            type="button"
+            className={selectedCategory === category ? "filter-active" : ""}
+            onClick={() => onCategoryChange(category)}
           >
             {category}
           </button>

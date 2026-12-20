@@ -1,59 +1,80 @@
 .poll-list {
   max-width: var(--container-width);
+  width: 100%;
   margin: 0 auto;
-  padding: 20px 20px 70px;
+  padding: 25px 20px 70px;
 }
 
 .poll-list-heading {
-  margin-bottom: 25px;
+  margin-bottom: 28px;
 }
 
 .poll-list-heading h2 {
   font-size: 26px;
-  margin-bottom: 6px;
+  color: var(--text-primary);
+  margin-bottom: 7px;
 }
 
 .poll-list-heading p {
   color: var(--text-secondary);
   font-size: 14px;
+  line-height: 1.6;
 }
+
+/* Poll Grid */
 
 .poll-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px;
 }
 
+/* Poll Card */
+
 .poll-card {
+  display: flex;
+  flex-direction: column;
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  padding: 22px;
+  padding: 24px;
   box-shadow: var(--shadow-sm);
-  transition: 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
 }
 
 .poll-card:hover {
   transform: translateY(-5px);
   box-shadow: var(--shadow-md);
+  border-color: var(--primary-light);
 }
+
+/* Category */
 
 .poll-category {
   display: inline-block;
+  align-self: flex-start;
   background: var(--primary-light);
   color: var(--primary);
-  padding: 5px 12px;
+  padding: 6px 13px;
   border-radius: 20px;
   font-size: 12px;
   font-weight: 600;
 }
 
+/* Question */
+
 .poll-card h3 {
+  color: var(--text-primary);
   font-size: 18px;
   line-height: 1.5;
   margin: 18px 0;
   min-height: 54px;
 }
+
+/* Poll Options */
 
 .poll-options {
   display: flex;
@@ -62,50 +83,117 @@
 }
 
 .poll-option {
-  padding: 11px 13px;
+  padding: 12px 14px;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   color: var(--text-secondary);
   font-size: 14px;
+  line-height: 1.5;
   background: var(--bg-main);
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease;
 }
+
+.poll-option:hover {
+  border-color: var(--primary-light);
+  background: var(--primary-light);
+}
+
+/* Footer */
 
 .poll-card-footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 10px;
-  margin-top: 22px;
-  padding-top: 15px;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 18px;
   border-top: 1px solid var(--border);
 }
 
 .poll-card-footer span {
   color: var(--text-secondary);
   font-size: 13px;
+  white-space: nowrap;
 }
 
 .view-poll-btn {
   display: inline-block;
+  flex-shrink: 0;
   width: auto;
   background: var(--primary);
   color: white;
   border: none;
   border-radius: var(--radius-sm);
-  padding: 9px 15px;
+  padding: 10px 16px;
+  font-size: 13px;
   font-weight: 600;
-  transition: 0.3s ease;
+  text-decoration: none;
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease;
 }
 
 .view-poll-btn:hover {
   background: var(--primary-dark);
+  transform: translateY(-2px);
+}
+
+.view-poll-btn:focus-visible {
+  outline: 3px solid var(--primary-light);
+  outline-offset: 3px;
+}
+
+.poll-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.poll-status {
+  padding: 5px 11px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.status-active {
+  color: var(--success);
+  background: #dcfce7;
+}
+
+.status-expired {
+  color: var(--danger);
+  background: #fee2e2;
+}
+
+.poll-metadata {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid var(--border);
+}
+
+.poll-metadata span {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.poll-card-footer {
+  margin-top: 15px;
 }
 
 /* Responsive */
 
 @media (max-width: 900px) {
   .poll-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -116,9 +204,18 @@
 
   .poll-grid {
     grid-template-columns: 1fr;
+    gap: 18px;
   }
 
   .poll-list-heading h2 {
     font-size: 23px;
+  }
+
+  .poll-card {
+    padding: 20px;
+  }
+
+  .poll-card h3 {
+    font-size: 17px;
   }
 }

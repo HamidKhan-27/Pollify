@@ -60,6 +60,7 @@ function CreatePoll() {
           ? new Date(`${expirationDate}T23:59:59`)
           : null,
         totalVotes: 0,
+        voteCounts: Array.from({ length: options.length }, () => 0),
       };
       await addDoc(collection(db, "polls"), pollData);
 

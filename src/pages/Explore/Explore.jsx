@@ -6,12 +6,16 @@ import ExploreHeader from "./sections/ExploreHeader/ExploreHeader";
 import PollFilters from "./sections/PollFilteres/PollFilters";
 import PollList from "./sections/PollList/PollList";
 import PollSkeleton from "./sections/PollList/PollSkeleton";
+import EmptyPollState from "./sections/EmptyPollState/EmptyPollState";
 import "./Explore.css";
 
 function Explore() {
   const [polls, setPolls] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+
+  const [searchTerm, setSearchTerm] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("All");
 
   useEffect(() => {
     async function fetchPolls() {
@@ -37,13 +41,39 @@ function Explore() {
     fetchPolls();
   }, []);
 
+  const filteredPolls = polls.filter((poll) => {
+    const matchesSearch = poll.question
+      .toLowerCase()
+      .includes(searchTerm.toLowerCase());
+
+    const matchesCategory =
+      selectedCategory === "All" || poll.category === selectedCategory;
+    return matchesSearch && matchesCategory;
+  });
+
   return (
     <main className="explore-page">
-      <ExploreHeader />
-      <PollFilters />
+      <ExploreHeader searchTerm={searchTerm} onSearchChange={setSearchTerm} />
+      <PollFilters
+        selectedCategory={selectedCategory}
+        onCategoryChange={setSelectedCategory}
+      />
       {loading && <PollSkeleton />}
       {error && <P>{Error}</P>}
-      {!loading && !error && <PollList polls={polls} />}
+      {!loading &&
+        !error &&
+        (filteredPolls.length > 0 ? (
+          <PollList polls={filteredPolls} />
+        ) : (
+          <EmptyPollState
+            searchTerm={searchTerm}
+            selectedCategory={selectedCategory}
+            onClearFilters={() => {
+              setSearchTerm("");
+              setSelectedCategory("All");
+            }}
+          />
+        ))}
     </main>
   );
 }
