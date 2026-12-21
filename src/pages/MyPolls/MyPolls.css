@@ -1,0 +1,264 @@
+.my-polls-page {
+  min-height: 70vh;
+  padding: 70px 20px;
+  background: #eef2ff;
+}
+
+.my-polls-container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.my-polls-header {
+  margin-bottom: 35px;
+}
+
+.my-polls-header h1 {
+  color: #102653;
+  font-size: 34px;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.my-polls-header p {
+  color: #64748b;
+  font-size: 16px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.my-polls-list {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.my-poll-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+
+  flex: 1 1 460px;
+  max-width: 520px;
+  width: 100%;
+  box-sizing: border-box;
+
+  padding: 28px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 5px 20px rgba(16, 38, 83, 0.05);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.my-poll-card:hover {
+  transform: translateY(-4px);
+  border-color: #bfdbfe;
+  box-shadow: 0 12px 28px rgba(16, 38, 83, 0.09);
+}
+
+.my-poll-info {
+  min-width: 0;
+}
+
+.my-poll-category {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 6px 13px;
+  border-radius: 20px;
+  background: #e8f1ff;
+  color: #087ff5;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.my-poll-info h2 {
+  margin-bottom: 14px;
+  color: #102653;
+  font-size: 19px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.my-poll-info p {
+  margin-bottom: 15px;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.my-poll-info p strong {
+  color: #102653;
+}
+
+.my-poll-status {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.my-poll-status.active {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.my-poll-status.expired {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.my-poll-view-btn {
+  flex-shrink: 0;
+  padding: 11px 17px;
+  border-radius: 9px;
+  background: #087ff5;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.my-poll-view-btn:hover {
+  background: #0666c7;
+  transform: translateY(-2px);
+}
+
+.my-polls-empty {
+  padding: 65px 20px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 5px 20px rgba(16, 38, 83, 0.05);
+}
+
+.my-polls-empty h2 {
+  margin-bottom: 12px;
+  color: #102653;
+}
+
+.my-polls-empty p {
+  margin-bottom: 22px;
+  color: #64748b;
+}
+
+.my-polls-empty a {
+  display: inline-block;
+  padding: 12px 20px;
+  border-radius: 9px;
+  background: #087ff5;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+.my-polls-empty a:hover {
+  background: #0666c7;
+}
+
+/* Remove footer gap only on My Polls page */
+.app-layout:has(.my-polls-page) .footer {
+  margin-top: 0;
+}
+
+.app-layout:has(.my-polls-page) .footer {
+  margin-top: 0;
+}
+
+/* Loading State */
+.my-polls-loading-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  min-height: 70vh;
+}
+
+.my-polls-loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.my-polls-spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid #dbeafe;
+  border-top-color: #087ff5;
+  border-radius: 50%;
+  animation: my-polls-spin 0.8s linear infinite;
+}
+
+.my-polls-loader h2 {
+  color: #102653;
+  font-size: 20px;
+  margin: 8px 0 0;
+}
+
+.my-polls-loader p {
+  color: #64748b;
+  font-size: 14px;
+  margin: 0;
+}
+
+@keyframes my-polls-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .my-polls-page {
+    padding: 45px 16px;
+  }
+
+  .my-polls-list {
+    gap: 18px;
+  }
+
+  .my-poll-card {
+    flex: 1 1 100%;
+    max-width: 550px;
+  }
+
+  .my-polls-header h1 {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 480px) {
+  .my-poll-card {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 22px;
+  }
+
+  .my-poll-view-btn {
+    width: 100%;
+    text-align: center;
+    box-sizing: border-box;
+  }
+
+  .my-polls-spinner {
+    width: 42px;
+    height: 42px;
+  }
+
+  .my-polls-loader h2 {
+    font-size: 18px;
+  }
+}
