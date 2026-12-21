@@ -67,6 +67,12 @@ function Navbar() {
           <Link to="/create-poll" onClick={closeMenu}>
             Create Poll
           </Link>
+
+          {user && !user.isAnonymous && user.emailVerified && (
+            <Link to="/my-polls" onClick={closeMenu}>
+              My Polls
+            </Link>
+          )}
         </nav>
 
         {/* Authentication Section */}

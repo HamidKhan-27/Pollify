@@ -15,6 +15,7 @@ import { AuthProvider } from "./context/AuthContext";
 import ProtectedRoute from "./components/ProtectedRoute/ProtextedRoute";
 import PollDetails from "./pages/PollDetails/PollDetail";
 import ForgotPassword from "./pages/ForgotPassword/ForgotPassword";
+import MyPolls from "./pages/MyPolls/MyPolls";
 
 function MainLayout({ children }) {
   return (
@@ -65,6 +66,17 @@ function App() {
               <ProtectedRoute>
                 <MainLayout>
                   <CreatePoll />
+                </MainLayout>
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/my-polls"
+            element={
+              <ProtectedRoute>
+                <MainLayout>
+                  <MyPolls />
                 </MainLayout>
               </ProtectedRoute>
             }
