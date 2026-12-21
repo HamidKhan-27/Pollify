@@ -6,29 +6,39 @@ import {
   getDoc,
   runTransaction,
   serverTimestamp,
+  onSnapshot,
 } from "firebase/firestore";
-import { useAuth } from "../../context/AuthContext";
-import { onSnapshot } from "firebase/firestore";
 
-import { db, auth } from "../../firebase/firebase";
+import { QRCodeSVG } from "qrcode.react";
+
+import { useAuth } from "../../context/AuthContext";
+import { db } from "../../firebase/firebase";
+
 import "./PollDetail.css";
 
 function PollDetails() {
   const { user, loading: authLoading } = useAuth();
   const { pollId } = useParams();
+  const navigate = useNavigate();
+
   const [poll, setPoll] = useState(null);
   const [loading, setLoading] = useState(true);
   const [voteStatusLoading, setVoteStatusLoading] = useState(true);
   const [error, setError] = useState("");
-  const [selectedOption, setSelectedOption] = useState(null);
 
+  const [selectedOption, setSelectedOption] = useState(null);
   const [submitting, setSubmitting] = useState(false);
   const [voteError, setVoteError] = useState("");
   const [hasVoted, setHasVoted] = useState(false);
   const [showResults, setShowResults] = useState(false);
-  const shouldShowResults = hasVoted || showResults;
 
-  const navigate = useNavigate();
+  // Sharing states
+  const [showQrCode, setShowQrCode] = useState(false);
+  const [shareMessage, setShareMessage] = useState("");
+
+  const pollUrl = window.location.href;
+
+  const shouldShowResults = hasVoted || showResults;
 
   const totalVotes = poll?.totalVotes ?? 0;
   const voteCounts = poll?.voteCounts ?? [];
@@ -39,6 +49,7 @@ function PollDetails() {
     return Math.round((count / totalVotes) * 100);
   };
 
+  // Listen to real-time poll updates
   useEffect(() => {
     if (!pollId) return;
 
@@ -74,6 +85,7 @@ function PollDetails() {
     return () => unsubscribe();
   }, [pollId]);
 
+  // Check whether current user has already voted
   useEffect(() => {
     if (authLoading) return;
 
@@ -116,26 +128,40 @@ function PollDetails() {
     };
   }, [pollId, user, authLoading]);
 
-  if (loading || authLoading || voteStatusLoading) {
-    return (
-      <main className="poll-details-page">
-        <div className="poll-details-container poll-details-state">
-          <p>Loading poll...</p>
-        </div>
-      </main>
-    );
+  // Copy poll link
+  async function handleCopyLink() {
+    try {
+      await navigator.clipboard.writeText(pollUrl);
+      setShareMessage("Poll link copied successfully!");
+    } catch (err) {
+      console.error("Copy link error:", err);
+      setShareMessage("Unable to copy link. Please copy the URL manually.");
+    }
   }
 
-  if (error) {
-    return (
-      <main className="poll-details-page">
-        <div className="poll-details-container poll-details-state">
-          <p>{error}</p>
-        </div>
-      </main>
-    );
+  // Native mobile and browser sharing
+  async function handleSharePoll() {
+    const shareData = {
+      title: poll.question,
+      text: "Check out this poll on Pollify and share your opinion!",
+      url: pollUrl,
+    };
+
+    try {
+      if (navigator.share) {
+        await navigator.share(shareData);
+      } else {
+        await handleCopyLink();
+      }
+    } catch (err) {
+      if (err.name !== "AbortError") {
+        console.error("Poll sharing error:", err);
+        setShareMessage("Unable to share this poll.");
+      }
+    }
   }
 
+  // Submit vote
   async function handleSubmitVote() {
     if (!user || selectedOption === null || submitting || hasVoted) {
       return;
@@ -147,13 +173,13 @@ function PollDetails() {
 
       const pollRef = doc(db, "polls", pollId);
       const voteRef = doc(db, "polls", pollId, "votes", user.uid);
+
       await runTransaction(db, async (transaction) => {
-        // Read Polll and existing vote
         const pollSnapshot = await transaction.get(pollRef);
         const voteSnapshot = await transaction.get(voteRef);
 
         if (!pollSnapshot.exists()) {
-          throw new Error("Poll not found");
+          throw new Error("Poll not found.");
         }
 
         if (voteSnapshot.exists()) {
@@ -162,17 +188,21 @@ function PollDetails() {
 
         const pollData = pollSnapshot.data();
 
-        // check option validity
-        if (selectedOption < 0 || selectedOption >= pollData.options.lenght) {
+        // Validate selected option
+        if (
+          !Array.isArray(pollData.options) ||
+          selectedOption < 0 ||
+          selectedOption >= pollData.options.length
+        ) {
           throw new Error("Invalid voting option.");
         }
 
-        // check poll expiration
+        // Check poll expiration
         if (pollData.expiresAt && pollData.expiresAt.toDate() <= new Date()) {
           throw new Error("This poll has expired.");
         }
 
-        // Save final vote
+        // Save vote
         transaction.set(voteRef, {
           optionIndex: selectedOption,
           createdAt: serverTimestamp(),
@@ -181,9 +211,10 @@ function PollDetails() {
         // Update option-wise vote counts
         const updatedVoteCounts = [...(pollData.voteCounts ?? [])];
 
-        updatedVoteCounts[selectedOption] += 1;
+        updatedVoteCounts[selectedOption] =
+          (updatedVoteCounts[selectedOption] ?? 0) + 1;
 
-        // Update total votes and option-wise counts
+        // Update poll totals
         transaction.update(pollRef, {
           totalVotes: (pollData.totalVotes ?? 0) + 1,
           voteCounts: updatedVoteCounts,
@@ -191,10 +222,6 @@ function PollDetails() {
       });
 
       setHasVoted(true);
-      setPoll((previousPoll) => ({
-        ...previousPoll,
-        totalVotes: (previousPoll.totalVotes ?? 0) + 1,
-      }));
     } catch (err) {
       console.error("Vote submission error:", err);
 
@@ -204,13 +231,40 @@ function PollDetails() {
       } else {
         setVoteError(
           err.code === "permission-denied"
-            ? "Your vote chold not be acccepted. Please check the poll status."
+            ? "Your vote could not be accepted. Please check the poll status."
             : err.message || "Unable to submit your vote.",
         );
       }
     } finally {
       setSubmitting(false);
     }
+  }
+
+  if (loading || authLoading || voteStatusLoading) {
+    return (
+      <main className="poll-details-page">
+        <div className="poll-details-container poll-details-state">
+          <p>Loading poll...</p>
+        </div>
+      </main>
+    );
+  }
+
+  if (error || !poll) {
+    return (
+      <main className="poll-details-page">
+        <div className="poll-details-container poll-details-state">
+          <p>{error || "Poll not found."}</p>
+          <button
+            type="button"
+            className="submit-vote-btn"
+            onClick={() => navigate("/explore")}
+          >
+            Back to Explore
+          </button>
+        </div>
+      </main>
+    );
   }
 
   return (
@@ -225,6 +279,50 @@ function PollDetails() {
           <p className="poll-details-description">
             Select an option to participate in this poll.
           </p>
+        </div>
+
+        {/* Poll Sharing */}
+        <div className="poll-sharing-section">
+          <h3>Share This Poll</h3>
+
+          <div className="poll-sharing-actions">
+            <button
+              type="button"
+              className="poll-share-btn"
+              onClick={handleCopyLink}
+            >
+              Copy Poll Link
+            </button>
+
+            <button
+              type="button"
+              className="poll-share-btn"
+              onClick={handleSharePoll}
+            >
+              Share Poll
+            </button>
+
+            <button
+              type="button"
+              className="poll-share-btn"
+              onClick={() => {
+                setShowQrCode((previous) => !previous);
+                setShareMessage("");
+              }}
+            >
+              {showQrCode ? "Hide QR Code" : "Generate QR Code"}
+            </button>
+          </div>
+
+          {shareMessage && <p className="poll-share-message">{shareMessage}</p>}
+
+          {showQrCode && (
+            <div className="poll-qr-container">
+              <QRCodeSVG value={pollUrl} size={180} level="H" includeMargin />
+
+              <p>Scan this QR code to open the poll.</p>
+            </div>
+          )}
         </div>
 
         {/* Poll Content */}
@@ -260,7 +358,7 @@ function PollDetails() {
                         <div
                           className="result-progress-fill"
                           style={{ width: `${percentage}%` }}
-                        ></div>
+                        />
                       </div>
 
                       <p className="result-vote-count">
@@ -333,4 +431,5 @@ function PollDetails() {
     </main>
   );
 }
+
 export default PollDetails;
