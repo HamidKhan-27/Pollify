@@ -71,7 +71,7 @@ function Navbar() {
 
         {/* Authentication Section */}
         <div className={`navbar-auth ${menuOpen ? "active" : ""}`}>
-          {loading ? null : !user ? (
+          {loading ? null : !user || user.isAnonymous ? (
             <>
               <Link to="/login" className="login-btn" onClick={closeMenu}>
                 Login

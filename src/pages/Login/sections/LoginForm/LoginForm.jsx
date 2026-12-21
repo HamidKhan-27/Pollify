@@ -1,11 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
-import {
-  signInWithEmailAndPassword,
-  signInAnonymously,
-  signOut,
-  reload,
-} from "firebase/auth";
+import { signInWithEmailAndPassword, signOut, reload } from "firebase/auth";
 
 import { auth } from "../../../../firebase/firebase";
 import "./LoginForm.css";
@@ -25,13 +20,11 @@ function LoginForm() {
 
   async function handleLogin(e) {
     e.preventDefault();
-
     setError("");
 
     try {
       setLoading(true);
 
-      // Sign in with email and password
       const userCredential = await signInWithEmailAndPassword(
         auth,
         email.trim(),
@@ -40,10 +33,8 @@ function LoginForm() {
 
       const loggedInUser = userCredential.user;
 
-      // Refresh latest Firebase user information
       await reload(loggedInUser);
 
-      // Check email verification
       if (!loggedInUser.emailVerified) {
         await signOut(auth);
 
@@ -54,7 +45,6 @@ function LoginForm() {
         return;
       }
 
-      // Redirect after successful verified login
       navigate(from, { replace: true });
     } catch (error) {
       console.error("Login error:", error);
@@ -77,30 +67,12 @@ function LoginForm() {
     }
   }
 
-  async function handleGuestLogin() {
-    setError("");
-
-    try {
-      setLoading(true);
-
-      await signInAnonymously(auth);
-
-      navigate("/", { replace: true });
-    } catch (error) {
-      console.error("Guest Login Error:", error);
-
-      setError("Unable to continue as guest. Please try again.");
-    } finally {
-      setLoading(false);
-    }
-  }
-
   return (
     <section className="login-form-section">
       <div className="login-form-container">
         <div className="login-form-heading">
           <h2>Login to Your Account</h2>
-          <p>Enter your details to continue pollify.</p>
+          <p>Enter your details to continue with Pollify.</p>
         </div>
 
         <form onSubmit={handleLogin}>
@@ -132,7 +104,8 @@ function LoginForm() {
 
               <button
                 type="button"
-                onClick={() => setShowPassword(!showPassword)}
+                onClick={() => setShowPassword((prev) => !prev)}
+                aria-label={showPassword ? "Hide password" : "Show password"}
               >
                 {showPassword ? (
                   <svg
@@ -180,12 +153,6 @@ function LoginForm() {
           <button type="submit" className="login-submit-btn" disabled={loading}>
             {loading ? "Logging in..." : "Login"}
           </button>
-
-          <div className="guest-login">
-            <button type="button" onClick={handleGuestLogin} disabled={loading}>
-              {loading ? "Please wait..." : "Continue as Guest"}
-            </button>
-          </div>
         </form>
 
         <p className="signup-redirect">

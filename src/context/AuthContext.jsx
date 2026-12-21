@@ -1,23 +1,40 @@
 import { createContext, useContext, useEffect, useState } from "react";
-import { onAuthStateChanged } from "firebase/auth";
+import { onAuthStateChanged, signInAnonymously } from "firebase/auth";
 
 import { auth } from "../firebase/firebase";
 
-// 1. Create Context
 const AuthContext = createContext();
 
-// 2. Create Provider
+// Prevent duplicate anonymous sign-in requests
+let anonymousSignInPromise = null;
+
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
-      setUser(currentUser);
-      setLoading(false);
+      if (currentUser) {
+        setUser(currentUser);
+        setLoading(false);
+        return;
+      }
+
+      setUser(null);
+
+      // Automatically create an anonymous guest account
+      if (!anonymousSignInPromise) {
+        anonymousSignInPromise = signInAnonymously(auth)
+          .catch((error) => {
+            console.error("Anonymous login error:", error);
+            setLoading(false);
+          })
+          .finally(() => {
+            anonymousSignInPromise = null;
+          });
+      }
     });
 
-    // Cleanup Firebase listener
     return () => unsubscribe();
   }, []);
 
@@ -28,7 +45,6 @@ export function AuthProvider({ children }) {
   );
 }
 
-// 3. Custom Hook
 export function useAuth() {
   return useContext(AuthContext);
 }

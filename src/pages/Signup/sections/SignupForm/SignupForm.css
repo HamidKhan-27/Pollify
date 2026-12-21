@@ -14,9 +14,9 @@
 
 .signup-form-container {
   width: 100%;
-  max-width: 460px;
+  max-width: 600px;
   margin: 0 auto;
-  padding: 32px;
+  padding: 20px 40px;
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
@@ -29,14 +29,13 @@
 
 .signup-form-heading {
   text-align: center;
-  margin-bottom: 25px;
+  margin-bottom: 15px;
 }
 
 .signup-form-heading h2 {
   color: var(--text-primary);
   font-size: 26px;
   font-weight: 700;
-  margin-bottom: 8px;
   letter-spacing: -0.5px;
 }
 
@@ -51,6 +50,7 @@
 ============================== */
 
 .signup-form-group {
+  width: 400px;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -359,6 +359,7 @@ input[type="password"]::-ms-clear {
 
   .signup-form-group {
     margin-bottom: 15px;
+    width: 100%;
   }
 
   .verification-success h2 {
