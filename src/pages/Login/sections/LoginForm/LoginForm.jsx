@@ -1,18 +1,27 @@
 import { useState } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
-import { signInWithEmailAndPassword, signInAnonymously } from "firebase/auth";
+import {
+  signInWithEmailAndPassword,
+  signInAnonymously,
+  signOut,
+  reload,
+} from "firebase/auth";
+
 import { auth } from "../../../../firebase/firebase";
 import "./LoginForm.css";
+
 function LoginForm() {
   const navigate = useNavigate();
+  const location = useLocation();
+
+  const from = location.state?.from?.pathname || "/";
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-
-  const location = useLocation();
-  const from = location.state?.from?.pathname || "/";
 
   async function handleLogin(e) {
     e.preventDefault();
@@ -21,9 +30,35 @@ function LoginForm() {
 
     try {
       setLoading(true);
-      await signInWithEmailAndPassword(auth, email.trim(), password);
+
+      // Sign in with email and password
+      const userCredential = await signInWithEmailAndPassword(
+        auth,
+        email.trim(),
+        password,
+      );
+
+      const loggedInUser = userCredential.user;
+
+      // Refresh latest Firebase user information
+      await reload(loggedInUser);
+
+      // Check email verification
+      if (!loggedInUser.emailVerified) {
+        await signOut(auth);
+
+        setError(
+          "Please verify your email before logging in. Check your inbox and click the verification link.",
+        );
+
+        return;
+      }
+
+      // Redirect after successful verified login
       navigate(from, { replace: true });
     } catch (error) {
+      console.error("Login error:", error);
+
       if (
         error.code === "auth/invalid-credential" ||
         error.code === "auth/user-not-found" ||
@@ -46,10 +81,14 @@ function LoginForm() {
     setError("");
 
     try {
+      setLoading(true);
+
       await signInAnonymously(auth);
-      navigate("/");
+
+      navigate("/", { replace: true });
     } catch (error) {
-      console.error("Quest Login Error :", error);
+      console.error("Guest Login Error:", error);
+
       setError("Unable to continue as guest. Please try again.");
     } finally {
       setLoading(false);
@@ -80,6 +119,7 @@ function LoginForm() {
 
           <div className="login-form-group">
             <label htmlFor="password">Password</label>
+
             <div className="password-input-wrapper">
               <input
                 type={showPassword ? "text" : "password"}
@@ -134,7 +174,9 @@ function LoginForm() {
           <div className="forgot-password">
             <Link to="/forgot-password">Forgot Password?</Link>
           </div>
+
           {error && <p className="login-error">{error}</p>}
+
           <button type="submit" className="login-submit-btn" disabled={loading}>
             {loading ? "Logging in..." : "Login"}
           </button>
@@ -153,4 +195,5 @@ function LoginForm() {
     </section>
   );
 }
+
 export default LoginForm;

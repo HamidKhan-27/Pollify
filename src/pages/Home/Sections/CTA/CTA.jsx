@@ -1,15 +1,17 @@
 import { Link } from "react-router-dom";
 import "./CTA.css";
+
 function CTA() {
   return (
     <section className="cta-section">
       <div className="cta-content">
-        <span className="cta-label">Join The Community</span>
+        <span className="cta-label">Be Part of the Community</span>
 
-        <h2>Ready to Make Your Voice Heard?</h2>
+        <h2>Your Opinion Can Make a Difference.</h2>
+
         <p>
-          Share your opinions, create polls, and discover what people think.
-          Your voice matters!
+          Discover trending opinions, share your perspective, and create polls
+          that bring people together.
         </p>
 
         <div className="cta-buttons">
@@ -18,11 +20,12 @@ function CTA() {
           </Link>
 
           <Link to="/create-poll" className="cta-create-btn">
-            Create Your Poll
+            Create a Poll
           </Link>
         </div>
       </div>
     </section>
   );
 }
+
 export default CTA;

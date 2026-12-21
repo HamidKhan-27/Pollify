@@ -1,3 +1,4 @@
+// app.jsx
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { auth, db } from "./firebase/firebase";
 
@@ -13,6 +14,7 @@ import NotFound from "./pages/NotFound/NotFound";
 import { AuthProvider } from "./context/AuthContext";
 import ProtectedRoute from "./components/ProtectedRoute/ProtextedRoute";
 import PollDetails from "./pages/PollDetails/PollDetail";
+import ForgotPassword from "./pages/ForgotPassword/ForgotPassword";
 
 function MainLayout({ children }) {
   return (
@@ -25,9 +27,6 @@ function MainLayout({ children }) {
 }
 
 function App() {
-  console.log("Firebase Auth:", auth);
-  console.log("Firebase Firestore:", db);
-
   return (
     <AuthProvider>
       <BrowserRouter>
@@ -73,6 +72,14 @@ function App() {
 
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<Signup />} />
+          <Route
+            path="/forgot-password"
+            element={
+              <MainLayout>
+                <ForgotPassword />
+              </MainLayout>
+            }
+          />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>

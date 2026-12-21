@@ -5,17 +5,23 @@ function ProtectRoute({ children }) {
   const { user, loading } = useAuth();
   const location = useLocation();
 
-  // firebase authentication check hone tak wait
+  // Wait until Firebase checks authentication
   if (loading) {
     return <p>Loading...</p>;
   }
 
-  // agar user login nahi hai to Login page par bhej dein
+  // Redirect guests and unauthenticated users
   if (!user || user.isAnonymous) {
     return <Navigate to="/login" state={{ from: location }} replace />;
   }
 
-  // Logged-in user ko requested page dikha dein
+  // Redirect users whose email is not verified
+  if (!user.emailVerified) {
+    return <Navigate to="/login" state={{ from: location }} replace />;
+  }
+
+  // Allow verified users
   return children;
 }
+
 export default ProtectRoute;

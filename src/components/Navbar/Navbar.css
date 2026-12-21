@@ -18,15 +18,17 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 25px;
 }
 
-/* LOGO */
+/* Logo */
 .navbar-logo {
   display: flex;
   align-items: center;
   gap: 8px;
   color: var(--primary);
+  text-decoration: none;
+  flex-shrink: 0;
 }
 
 .navbar-logo span {
@@ -35,28 +37,30 @@
 
 .navbar-logo h2 {
   font-size: 24px;
-  font-weight: 700;
+  font-weight: 800;
 }
 
 /* Navigation Links */
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 30px;
+  gap: 28px;
 }
 
 .nav-links a {
+  position: relative;
   color: var(--text-secondary);
-  font-size: 15px;
-  font-weight: 500;
-  transition: color 0.3s ease;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.25s ease;
 }
 
 .nav-links a:hover {
   color: var(--primary);
 }
 
-/* Authentication Buttons */
+/* Authentication */
 .navbar-auth {
   display: flex;
   align-items: center;
@@ -65,10 +69,16 @@
 
 .login-btn,
 .signup-btn {
+  display: inline-block;
   padding: 9px 18px;
   border-radius: var(--radius-sm);
+  font-size: 14px;
   font-weight: 600;
-  transition: all 0.2s ease;
+  text-decoration: none;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
 }
 
 .login-btn {
@@ -89,9 +99,10 @@
 
 .signup-btn:hover {
   background: var(--primary-dark);
+  transform: translateY(-2px);
 }
 
-/* Profile Icon */
+/* Profile */
 .profile-wrapper {
   position: relative;
 }
@@ -110,8 +121,8 @@
   justify-content: center;
   cursor: pointer;
   transition:
-    background 0.3s ease,
-    transform 0.2s ease;
+    background 0.25s ease,
+    transform 0.25s ease;
 }
 
 .profile-btn:hover {
@@ -152,10 +163,10 @@
   margin: 14px 0;
 }
 
-/* Logout Button */
+/* Logout */
 .logout-btn {
   width: 100%;
-  padding: 9px 12px;
+  padding: 10px 12px;
   border: none;
   border-radius: var(--radius-sm);
   background: var(--bg-soft);
@@ -163,14 +174,14 @@
   font-weight: 600;
   text-align: left;
   cursor: pointer;
-  transition: background 0.3s ease;
+  transition: background 0.25s ease;
 }
 
 .logout-btn:hover {
   background: var(--primary-light);
 }
 
-/* Mobile Menu Button */
+/* Mobile Toggle */
 .menu-toggle {
   display: none;
   background: transparent;
@@ -178,16 +189,19 @@
   color: var(--primary);
   font-size: 26px;
   cursor: pointer;
+  padding: 5px;
 }
 
-/* Tablet and Mobile Design */
+/* Tablet and Mobile */
 @media (max-width: 768px) {
   .navbar-container {
     position: relative;
+    gap: 12px;
   }
 
   .menu-toggle {
     display: block;
+    margin-left: auto;
   }
 
   .nav-links,
@@ -195,39 +209,74 @@
     display: none;
   }
 
-  .nav-links.active,
-  .navbar-auth.active {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 100%;
-    gap: 18px;
-  }
-
+  /* Navigation Dropdown */
   .nav-links.active {
     position: absolute;
     top: var(--navbar-height);
     left: 0;
+    width: 100%;
+    padding: 22px 20px 15px;
     background: var(--bg-card);
-    padding: 20px;
-    border-bottom: 1px solid var(--border);
+    border-bottom: none;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    box-shadow: var(--shadow-md);
   }
 
+  .nav-links.active a {
+    padding: 13px 5px;
+    border-bottom: 1px solid var(--border);
+    font-size: 15px;
+  }
+
+  .nav-links.active a:last-child {
+    border-bottom: none;
+  }
+
+  /* Authentication Dropdown */
   .navbar-auth.active {
     position: absolute;
-    top: calc(var(--navbar-height) + 145px);
+    top: calc(var(--navbar-height) + 158px);
     left: 0;
+    width: 100%;
+    padding: 12px 20px 20px;
     background: var(--bg-card);
-    padding: 0 20px 20px;
-    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    box-shadow: var(--shadow-md);
   }
 
-  .nav-links.active button {
+  .navbar-auth.active .login-btn,
+  .navbar-auth.active .signup-btn {
     width: 100%;
+    text-align: center;
+  }
+
+  .navbar-auth.active .profile-wrapper {
+    align-self: center;
   }
 
   .profile-dropdown {
     right: 50%;
     transform: translateX(50%);
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 380px) {
+  .navbar-container {
+    padding: 0 14px;
+  }
+
+  .navbar-logo h2 {
+    font-size: 22px;
+  }
+
+  .navbar-logo span {
+    font-size: 24px;
   }
 }

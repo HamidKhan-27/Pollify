@@ -1,47 +1,82 @@
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { collection, getDocs, limit, orderBy, query } from "firebase/firestore";
+
+import { db } from "../../../../firebase/firebase";
 import "./FeaturedPolls.css";
+
 function FeaturedPolls() {
-  const polls = [
-    {
-      id: 1,
-      category: "Technology",
-      question: "Which programing language do you prefer?",
-      votes: 125,
-    },
-    {
-      id: 2,
-      category: "Education",
-      question: "Which learning method works best for you?",
-      votes: 89,
-    },
-    {
-      id: 3,
-      category: "Lifestyle",
-      question: "What is your favorite way to spend free time?",
-      votes: 210,
-    },
-  ];
+  const [polls, setPolls] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+
+  useEffect(() => {
+    const fetchPopularPolls = async () => {
+      try {
+        const pollsQuery = query(
+          collection(db, "polls"),
+          orderBy("totalVotes", "desc"),
+          limit(3),
+        );
+
+        const snapshot = await getDocs(pollsQuery);
+
+        const popularPolls = snapshot.docs.map((pollDoc) => ({
+          id: pollDoc.id,
+          ...pollDoc.data(),
+        }));
+
+        setPolls(popularPolls);
+      } catch (err) {
+        console.error("Popular polls fetch error:", err);
+        setError(true);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchPopularPolls();
+  }, []);
 
   return (
     <section className="featured-polls">
       <div className="featured-container">
         <div className="featured-heading">
-          <span>Comunity Favorties</span>
+          <span>Community Favorites</span>
           <h2>Popular Polls</h2>
           <p>Explore what people are talking about.</p>
         </div>
 
-        <div className="polls-grid">
-          {polls.map((poll) => (
-            <div className="poll-card" key={poll.id}>
-              <span className="poll-category">{poll.category}</span>
-              <h3>{poll.question}</h3>
-              <p className="poll-votes">🗳️ {poll.votes} Votes</p>
-              <button className="view-poll-btn">View Poll</button>
-            </div>
-          ))}
-        </div>
+        {loading ? (
+          <div className="featured-polls-state">Loading popular polls...</div>
+        ) : error ? (
+          <div className="featured-polls-state">
+            Unable to load popular polls.
+          </div>
+        ) : polls.length === 0 ? (
+          <div className="featured-polls-state">
+            No popular polls available yet.
+          </div>
+        ) : (
+          <div className="polls-grid">
+            {polls.map((poll) => (
+              <div className="poll-card" key={poll.id}>
+                <span className="poll-category">{poll.category}</span>
+
+                <h3>{poll.question}</h3>
+
+                <p className="poll-votes">🗳️ {poll.totalVotes || 0} Votes</p>
+
+                <Link to={`/poll/${poll.id}`} className="view-poll-btn">
+                  View Poll
+                </Link>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );
 }
+
 export default FeaturedPolls;

@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
-import { useState } from "react";
-import { useEffect } from "react";
+import { useState, useEffect } from "react";
 import { signOut } from "firebase/auth";
 import { useAuth } from "../../context/AuthContext";
 import { auth } from "../../firebase/firebase";
@@ -27,7 +26,8 @@ function Navbar() {
   }, []);
 
   function toggleMenu() {
-    setMenuOpen(!menuOpen);
+    setMenuOpen((prev) => !prev);
+    setProfileOpen(false);
   }
 
   async function handleLogout() {
@@ -40,24 +40,31 @@ function Navbar() {
     }
   }
 
+  function closeMenu() {
+    setMenuOpen(false);
+    setProfileOpen(false);
+  }
+
   return (
     <header className="navbar">
       <div className="navbar-container">
-        {/* LOGO */}
-        <div className="navbar-logo">
+        {/* Logo */}
+        <Link to="/" className="navbar-logo" onClick={closeMenu}>
           <span>🗳️</span>
           <h2>Pollify</h2>
-        </div>
+        </Link>
 
         {/* Navigation Links */}
         <nav className={`nav-links ${menuOpen ? "active" : ""}`}>
-          <Link to="/" onClick={() => setMenuOpen(false)}>
+          <Link to="/" onClick={closeMenu}>
             Home
           </Link>
-          <Link to="/explore" onClick={() => setMenuOpen(false)}>
+
+          <Link to="/explore" onClick={closeMenu}>
             Explore Polls
           </Link>
-          <Link to="/create-poll" onClick={() => setMenuOpen(false)}>
+
+          <Link to="/create-poll" onClick={closeMenu}>
             Create Poll
           </Link>
         </nav>
@@ -66,19 +73,11 @@ function Navbar() {
         <div className={`navbar-auth ${menuOpen ? "active" : ""}`}>
           {loading ? null : !user ? (
             <>
-              <Link
-                to="/login"
-                className="login-btn"
-                onClick={() => setMenuOpen(false)}
-              >
+              <Link to="/login" className="login-btn" onClick={closeMenu}>
                 Login
               </Link>
 
-              <Link
-                to="/signup"
-                className="signup-btn"
-                onClick={() => setMenuOpen(false)}
-              >
+              <Link to="/signup" className="signup-btn" onClick={closeMenu}>
                 Sign Up
               </Link>
             </>
@@ -92,6 +91,7 @@ function Navbar() {
                   setProfileOpen((prev) => !prev);
                 }}
                 aria-label="Open profile menu"
+                aria-expanded={profileOpen}
               >
                 {user.displayName
                   ? user.displayName.charAt(0).toUpperCase()
@@ -121,11 +121,20 @@ function Navbar() {
         </div>
 
         {/* Mobile Menu Button */}
-        <button className="menu-toggle" onClick={toggleMenu}>
+        <button
+          className="menu-toggle"
+          type="button"
+          onClick={toggleMenu}
+          aria-label={
+            menuOpen ? "Close navigation menu" : "Open navigation menu"
+          }
+          aria-expanded={menuOpen}
+        >
           {menuOpen ? "✕" : "☰"}
         </button>
       </div>
     </header>
   );
 }
+
 export default Navbar;

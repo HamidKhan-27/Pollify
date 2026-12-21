@@ -23,7 +23,7 @@ function HowItWorks() {
       icon: "📊",
       title: "See Results",
       description:
-        "Watch voting results update in real-time and discover what people think.",
+        "Track live voting results and discover what the community really thinks.",
     },
   ];
 
