@@ -1,8 +1,8 @@
 # Pollify — Real-Time Polling Platform
 
-\<p align="center"> A modern and responsive polling platform where people can create polls, share opinions, vote, and explore community results in real time. \</p>
+<p align="center"> A modern and responsive polling platform where people can create polls, share opinions, vote, and explore community results in real time. </p>
 
-\<p align="center"> \<a href="[https://pollify-hamid.vercel.app/](https://pollify-hamid.vercel.app/)">Live Demo\</a> • \<a href="[https://github.com/HamidKhan-27/Pollify](https://github.com/HamidKhan-27/Pollify)">GitHub Repository\</a> \</p>
+<p align="center"> <a href="https://pollify-hamid.vercel.app/">Live Demo</a> • <a href="https://github.com/HamidKhan-27/Pollify">GitHub Repository</a> </p>
 
 ---
 
@@ -183,6 +183,6 @@ Always configure and publish appropriate Firestore security rules when setting u
 
 ---
 
-\<p align="center">
+<p align="center">
 &#x20; Built with React, Firebase, and a passion for learning and building.
-\</p>
+</p>
